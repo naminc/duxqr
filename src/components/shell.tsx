@@ -30,13 +30,13 @@ export function Shell({locale,slug}:{locale:Locale;slug:string}) {
   return <header className="site-header">
     <a className="skip-link" href="#main">{t('Skip to content','Đến nội dung')}</a>
     <div className="header-inner">
-      <Link className="brand" href={route(locale)} aria-label="DuxQR"><span className="brand-mark"><QrCode size={21}/></span><strong>DuxQR<span>.</span></strong></Link>
+      <Link className="brand" href={route(locale)} scroll={false} aria-label="DuxQR"><span className="brand-mark"><QrCode size={21}/></span><strong>DuxQR<span>.</span></strong></Link>
       <nav className={'site-nav '+(menu?'site-nav-open':'')} aria-label={t('Main navigation','Điều hướng chính')}>
-        {links.map(([path,en,vi],i)=><Link key={path} className={slug===path||(!slug&&!i)?'nav-active':''} href={route(locale,path)} aria-current={slug===path?'page':undefined}>{i===1?<ScanLine size={15}/>:null}{t(en,vi)}</Link>)}
+        {links.map(([path,en,vi],i)=><Link key={path} className={slug===path||(!slug&&!i)?'nav-active':''} href={route(locale,path)} scroll={false} aria-current={slug===path?'page':undefined}>{i===1?<ScanLine size={15}/>:null}{t(en,vi)}</Link>)}
       </nav>
       <div className="header-actions">
         <details className="ecosystem"><summary aria-label="StackDux"><LayoutGrid size={15}/> <span>StackDux</span> <ChevronDown size={13}/></summary><div>{[['StackDux','https://stackdux.com'],['DuxBooth','https://booth.stackdux.com'],['DuxImage','https://image.stackdux.com'],['DuxShot','https://shot.stackdux.com'],['DuxPDF','https://pdf.stackdux.com']].map(([label,url])=><a href={url} key={label}>{label}<ArrowUpRight size={13}/></a>)}</div></details>
-        <Link className="header-icon locale-toggle" href={route(locale==='en'?'vi':'en',slug)} hrefLang={locale==='en'?'vi':'en'} aria-label={locale.toUpperCase()+' · '+t('Switch to Vietnamese','Chuyển sang tiếng Anh')}><Globe2 size={16}/><span>{locale.toUpperCase()}</span></Link>
+        <Link className="header-icon locale-toggle" href={route(locale==='en'?'vi':'en',slug)} scroll={false} hrefLang={locale==='en'?'vi':'en'} aria-label={locale.toUpperCase()+' · '+t('Switch to Vietnamese','Chuyển sang tiếng Anh')}><Globe2 size={16}/><span>{locale.toUpperCase()}</span></Link>
         <button className="header-icon" onClick={cycleTheme} title={t('Cycle theme','Đổi giao diện')} aria-label={t('Theme: ','Giao diện: ')+theme}><ThemeIcon size={17}/></button>
         <button className="header-icon mobile-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label={t('Navigation','Điều hướng')}>{menu?<X size={18}/>:<Menu size={18}/>}</button>
       </div>

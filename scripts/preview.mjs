@@ -4,7 +4,7 @@ import { stat, readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 
 const root=resolve('out');
-const mime={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.xml':'application/xml','.txt':'text/plain;charset=utf-8','.png':'image/png','.woff2':'font/woff2','.ttf':'font/ttf','.svg':'image/svg+xml'};
+const mime={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.xml':'application/xml','.txt':'text/plain;charset=utf-8','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2','.ttf':'font/ttf','.svg':'image/svg+xml'};
 const headerText=await readFile('public/_headers','utf8');
 const common=Object.fromEntries(headerText.split(/\r?\n/).filter(line=>line.startsWith('  ')).map(line=>line.trim().split(/: (.*)/s).slice(0,2)).filter(([key])=>key!=='Cache-Control'));
 const server=createServer(async(req,res)=>{

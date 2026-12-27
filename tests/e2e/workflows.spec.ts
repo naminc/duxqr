@@ -44,6 +44,21 @@ test('mobile workspace, theme and Vietnamese routing',async ({page})=>{
   await expect(page).toHaveURL('/vi/scanner/');
   await expect(page.locator('html')).toHaveAttribute('data-navigation-probe','same-document');
 });
+test('keeps the header in place on navigation and serves a favicon',async ({page})=>{
+  await page.goto('/');
+  await expect(page.getByText('Verified readable')).toBeVisible();
+  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href',/^\/favicon\.ico(?:\?|$)/);
+  const icon=await page.request.get('/favicon.ico');
+  expect(icon.ok()).toBe(true);
+  expect((await icon.body()).subarray(0,4)).toEqual(Buffer.from([0,0,1,0]));
+  const nav=page.getByRole('navigation',{name:'Main navigation'});
+  for(const [label,destination] of [['Scanner','/scanner/'],['Templates','/templates/'],['Batch','/batch/']]){
+    await nav.getByRole('link',{name:label,exact:true}).click();
+    await expect(page).toHaveURL(destination);
+    await expect(nav.getByRole('link',{name:label,exact:true})).toHaveAttribute('aria-current','page');
+    expect(await page.evaluate(()=>scrollY)).toBe(0);
+  }
+});
 test('applies a template and explicitly saves a sensitive project',async ({page})=>{
   await page.goto('/templates/');
   await page.getByRole('link',{name:'Customize Minimal Black'}).click();
