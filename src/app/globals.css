@@ -224,7 +224,7 @@ input.rgb-input{font-size:10px;min-height:23px!important;padding:2px 5px!importa
 .tool-grid a:hover,.feature-grid>a:hover{border-color:var(--primary)}
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
 .feature-grid h3{margin-top:9px;font-size:16px}
-.feature-grid a>svg:last-child,.feature-grid .text-btn{margin-top:10px}
+.feature-grid>a>svg:last-child,.feature-grid .text-btn{margin-top:10px}
 .gallery-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .template-preview{display:grid;place-items:center;min-height:165px;aspect-ratio:1.65}
 .template-preview img{width:min(70%,180px);height:auto}
