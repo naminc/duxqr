@@ -1,10 +1,10 @@
 # DuxQR
 
-[![Version](docs/badges/version.svg)](package.json)
-[![Validate](https://github.com/naminc/duxqr/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/naminc/duxqr/actions/workflows/ci.yml)
-[![Node.js ≥22](docs/badges/node.svg)](package.json)
-[![TypeScript strict](docs/badges/typescript.svg)](tsconfig.json)
-[![Website built with Next.js 16](docs/badges/website.svg)](https://qr.stackdux.com)
+[![Version](https://img.shields.io/github/package-json/v/naminc/duxqr?branch=main&style=flat-square&label=Version&logo=git&logoColor=white&color=0d9488)](package.json)
+[![Validate](https://img.shields.io/github/actions/workflow/status/naminc/duxqr/ci.yml?branch=main&style=flat-square&label=Validate&logo=github&logoColor=white)](https://github.com/naminc/duxqr/actions/workflows/ci.yml)
+[![Node.js ≥22](https://img.shields.io/badge/Node.js-%E2%89%A522-43853d?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
+[![Website built with Next.js 16](https://img.shields.io/badge/Website-Next.js%2016-111111?style=flat-square&logo=nextdotjs&logoColor=white)](https://qr.stackdux.com)
 
 **Create. Customize. Scan.**
 
