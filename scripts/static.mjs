@@ -20,7 +20,7 @@ const pathsFor=(matrix)=>{
 const mark='<path d="M7 14V9q0-2 2-2h5m10 0h5q2 0 2 2v5m0 10v5q0 2-2 2h-5M14 31H9q-2 0-2-2v-5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M12 12h5v5h-5zm9 0h5v5h-5zm-9 9h5v5h-5zm9 0h2v2h3v3h-5z" fill="#fff"/>';
 const icon='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 38 38"><rect width="38" height="38" rx="8" fill="#087c73"/>'+mark+'</svg>';
 await mkdir(join(output,'icons'),{recursive:true});
-for (const size of [192,512]) await sharp(Buffer.from(icon)).resize(size,size).png().toFile(join(output,'icons','icon-'+size+'.png'));
+await sharp(Buffer.from(icon)).png().toFile(join(output,'icons','icon-512.png'));
 const matrix=qr.create('https://qr.stackdux.com',{errorCorrectionLevel:'M'}).modules;
 const social='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#101114"/><rect x="748" y="104" width="422" height="422" rx="34" fill="#fff"/><g transform="translate(800 156) scale('+318/matrix.size+')"><path fill="#115e59" d="'+pathsFor(matrix)+'"/></g><g transform="translate(68 73) scale(1.1)"><rect width="38" height="38" rx="8" fill="#087c73"/>'+mark+'</g><text x="121" y="107" fill="#fff" font-family="sans-serif" font-size="40" font-weight="bold">DuxQR</text><text x="68" y="270" fill="#fff" font-family="sans-serif" font-size="64" font-weight="bold">Beautiful QR codes.</text><text x="68" y="350" fill="#2dd4bf" font-family="sans-serif" font-size="60" font-weight="bold">Completely free.</text><text x="69" y="449" fill="#cbd5d4" font-family="sans-serif" font-size="33">Create. Customize. Scan.</text></svg>';
 await sharp(Buffer.from(social)).png().toFile(join(output,'social.png'));
