@@ -47,10 +47,13 @@ test('mobile workspace, theme and Vietnamese routing',async ({page})=>{
 test('keeps the header in place on navigation and serves a favicon',async ({page})=>{
   await page.goto('/');
   await expect(page.getByText('Verified readable')).toBeVisible();
-  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href',/^\/favicon\.ico(?:\?|$)/);
-  const icon=await page.request.get('/favicon.ico');
+  await expect(page.locator('head link[rel=icon]')).toHaveAttribute('href','/icons/icon-192.png');
+  const icon=await page.request.get('/icons/icon-192.png');
   expect(icon.ok()).toBe(true);
-  expect((await icon.body()).subarray(0,4)).toEqual(Buffer.from([0,0,1,0]));
+  expect(icon.headers()['content-type']).toContain('image/png');
+  const png=await icon.body();
+  expect(png.subarray(0,8)).toEqual(Buffer.from([137,80,78,71,13,10,26,10]));
+  expect([png.readUInt32BE(16),png.readUInt32BE(20)]).toEqual([192,192]);
   const nav=page.getByRole('navigation',{name:'Main navigation'});
   for(const [label,destination] of [['Scanner','/scanner/'],['Templates','/templates/'],['Batch','/batch/']]){
     await nav.getByRole('link',{name:label,exact:true}).click();
